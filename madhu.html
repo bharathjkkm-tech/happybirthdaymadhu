@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Madhu 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Sacramento&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose: #e8527a;
+      --deep: #1a0a14;
+      --blush: #fcd5e0;
+      --gold: #f5c842;
+      --cream: #fff7f0;
+      --petal: #f9a8c0;
+    }
+
+    body {
+      background: var(--deep);
+      font-family: 'Lato', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── Stars ── */
+    .stars {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: white;
+      animation: twinkle var(--d,3s) ease-in-out infinite;
+      opacity: 0;
+    }
+    @keyframes twinkle {
+      0%,100%{opacity:0;transform:scale(.6)}
+      50%{opacity:.9;transform:scale(1)}
+    }
+
+    /* ── Main wrapper ── */
+    .scene {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 60px 20px 80px;
+    }
+
+    /* ── Top label ── */
+    .from-label {
+      font-family: 'Sacramento', cursive;
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      color: var(--petal);
+      letter-spacing: .04em;
+      margin-bottom: 6px;
+      animation: fadeUp .8s .2s both;
+    }
+
+    /* ── Hero name ── */
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 14vw, 9rem);
+      font-style: italic;
+      color: transparent;
+      background: linear-gradient(135deg, var(--rose) 0%, var(--gold) 55%, var(--petal) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      line-height: 1;
+      letter-spacing: -.01em;
+      animation: fadeUp .8s .35s both;
+    }
+
+    /* ── Subtitle ── */
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 3vw, 1.6rem);
+      color: var(--blush);
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      margin-top: 10px;
+      animation: fadeUp .8s .5s both;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: min(340px, 80vw); height: 1px;
+      background: linear-gradient(90deg, transparent, var(--rose), var(--gold), transparent);
+      margin: 30px auto;
+      animation: fadeUp .8s .65s both;
+    }
+
+    /* ── Cake ── */
+    .cake-wrap {
+      position: relative;
+      animation: floatBob 4s ease-in-out infinite, fadeUp .8s .8s both;
+      margin-bottom: 10px;
+    }
+    .cake {
+      font-size: clamp(5rem, 18vw, 10rem);
+      filter: drop-shadow(0 0 24px #e8527a88);
+    }
+    @keyframes floatBob {
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-14px)}
+    }
+
+    /* ── Message card ── */
+    .card {
+      background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+      border: 1px solid rgba(232,82,122,.35);
+      border-radius: 24px;
+      max-width: 620px; width: 100%;
+      padding: clamp(28px, 6vw, 50px) clamp(24px, 6vw, 48px);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      animation: fadeUp .8s 1s both;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content:'';
+      position:absolute; inset:0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(245,200,66,.08) 0%, transparent 70%);
+      pointer-events:none;
+    }
+
+    .wish-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.05rem, 2.8vw, 1.35rem);
+      color: var(--cream);
+      line-height: 1.9;
+      font-weight: 400;
+    }
+    .wish-text em {
+      color: var(--gold);
+      font-style: italic;
+    }
+    .wish-text strong {
+      color: var(--petal);
+      font-style: normal;
+    }
+
+    /* ── Signature ── */
+    .signature {
+      margin-top: 30px;
+      font-family: 'Sacramento', cursive;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      color: var(--rose);
+      animation: fadeUp .8s 1.2s both;
+    }
+    .signature span { color: var(--gold); }
+
+    /* ── Petals ── */
+    .petal-rain { position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden; }
+    .petal {
+      position:absolute;
+      top:-60px;
+      font-size: 1.3rem;
+      animation: fall linear infinite;
+      opacity: .85;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(0) rotate(0deg) translateX(0); opacity:.85; }
+      80%  { opacity:.7; }
+      100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity:0; }
+    }
+
+    /* ── Heart pulse row ── */
+    .hearts {
+      display:flex; gap:14px; align-items:center;
+      margin-top: 22px;
+      animation: fadeUp .8s 1.4s both;
+    }
+    .hearts span {
+      font-size: 1.6rem;
+      animation: heartbeat 1.4s ease-in-out infinite;
+    }
+    .hearts span:nth-child(2){ animation-delay:.2s }
+    .hearts span:nth-child(3){ animation-delay:.4s }
+    @keyframes heartbeat {
+      0%,100%{transform:scale(1)} 50%{transform:scale(1.35)}
+    }
+
+    /* ── Balloon row ── */
+    .balloons {
+      display:flex; gap:18px; margin-top: 36px;
+      animation: fadeUp .8s 1.6s both;
+    }
+    .balloons span {
+      font-size:2.4rem;
+      display:inline-block;
+      animation: sway 2.5s ease-in-out infinite;
+    }
+    .balloons span:nth-child(2){ animation-delay:.4s }
+    .balloons span:nth-child(3){ animation-delay:.8s }
+    .balloons span:nth-child(4){ animation-delay:1.2s }
+    @keyframes sway {
+      0%,100%{transform:rotate(-8deg)} 50%{transform:rotate(8deg)}
+    }
+
+    /* ── Shared fade-up ── */
+    @keyframes fadeUp {
+      from{opacity:0;transform:translateY(28px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    /* ── Glow line ── */
+    .glow-line {
+      width: min(260px, 70vw); height:2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 18px auto 0;
+      border-radius:99px;
+      animation: fadeUp .8s 1.8s both;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Stars background -->
+<div class="stars" id="stars"></div>
+
+<!-- Falling petals -->
+<div class="petal-rain" id="petals"></div>
+
+<div class="scene">
+
+  <p class="from-label">✨ With love from Bharath ✨</p>
+
+  <h1 class="hero-name">Madhu</h1>
+  <p class="subtitle">Happy Birthday</p>
+
+  <div class="divider"></div>
+
+  <div class="cake-wrap"><div class="cake">🎂</div></div>
+
+  <div class="card">
+    <p class="wish-text">
+      On this beautiful day, the universe smiled<br/>
+      and gave the world <em>you</em> — <strong>Madhu</strong>.<br/><br/>
+      May every moment today be as sweet as your laughter,<br/>
+      as bright as your eyes, and as warm<br/>
+      as the joy you bring to everyone around you.<br/><br/>
+      You deserve all the happiness life can hold —<br/>
+      and so much more. Today is <em>your</em> day.<br/>
+      Shine brilliantly, my love. 🌹
+    </p>
+  </div>
+
+  <div class="hearts">
+    <span>💖</span><span>💗</span><span>💖</span>
+  </div>
+
+  <div class="signature">With all my heart, <span>Bharath</span> 💌</div>
+
+  <div class="glow-line"></div>
+
+  <div class="balloons">
+    <span>🎈</span><span>🎊</span><span>🎁</span><span>🎈</span>
+  </div>
+
+</div>
+
+<script>
+  /* ── Generate stars ── */
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 160; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 3 + 1;
+    s.style.cssText = `
+      width:${sz}px; height:${sz}px;
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      --d:${(Math.random()*4+2).toFixed(1)}s;
+      animation-delay:${(Math.random()*5).toFixed(1)}s;
+    `;
+    starsEl.appendChild(s);
+  }
+
+  /* ── Generate falling petals ── */
+  const petalsEl = document.getElementById('petals');
+  const symbols = ['🌸','🌷','🌺','💮','🏵️','✿','❀','🌹'];
+  for (let i = 0; i < 28; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    const dur = (Math.random()*8+7).toFixed(1);
+    p.style.cssText = `
+      left:${Math.random()*100}%;
+      font-size:${(Math.random()*1.2+.8).toFixed(1)}rem;
+      animation-duration:${dur}s;
+      animation-delay:${(Math.random()*10).toFixed(1)}s;
+    `;
+    petalsEl.appendChild(p);
+  }
+</script>
+</body>
+</html>
